@@ -24,13 +24,6 @@ DOMAIN=$(aws ssm get-parameter \
     --query "Parameter.Value" \
     --output text)
 
-# Insert or update SWAGGER_DOMAINS
-if grep -q "^SWAGGER_DOMAINS=" "$ENV_FILE"; then
-    sed -i "s|^SWAGGER_DOMAINS=.*|SWAGGER_DOMAINS=http://$DOMAIN|" "$ENV_FILE"
-else
-    echo "SWAGGER_DOMAINS=http://$DOMAIN" >> "$ENV_FILE"
-fi
-
 # Fix permissions
 chown ubuntu:ubuntu $ENV_FILE
 chmod 600 $ENV_FILE
