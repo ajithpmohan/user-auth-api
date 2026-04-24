@@ -19,10 +19,10 @@ echo "$SECRET_JSON" | jq -r 'to_entries | .[] | "\(.key)=\(.value)"' > $ENV_FILE
 # DOMAIN=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
 #   http://169.254.169.254/latest/meta-data/public-ipv4)
 
-DOMAIN=$(aws ssm get-parameter \
-    --name "/app/env/alb_dns" \
-    --query "Parameter.Value" \
-    --output text)
+# DOMAIN=$(aws ssm get-parameter \
+#     --name "/app/env/alb_dns" \
+#     --query "Parameter.Value" \
+#     --output text)
 
 # Fix permissions
 chown ubuntu:ubuntu $ENV_FILE
