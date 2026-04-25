@@ -17,6 +17,7 @@ import errorHandlerMiddleware from './middleware/error-handler.js';
 import notFound from './middleware/not-found.js';
 
 // routers
+import appRouter from './routes/appRoutes.js';
 import authRouter from './routes/authRoutes.js';
 import userRouter from './routes/userRoutes.js';
 
@@ -59,6 +60,7 @@ app.get('/', (req, res) => {
   res.redirect('/api-docs');
 });
 
+app.use('/health', appRouter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/users', userRouter);
 
