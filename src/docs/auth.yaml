@@ -201,7 +201,7 @@ paths:
             examples:
               example 1:
                 value:
-                  email: harrypotter@example.com
+                  email: hermionegranger@example.com
               example 2:
                 value:
                   email: iamlordvoldemort@example.com
@@ -289,7 +289,7 @@ paths:
                 value:
                   userId: 636b51634a8da222675406ff
                   code: 2f5a5134ef32045dbd33731c831362b05fadeda5e056774a24ed3c1498fc14e2
-                  newPassword: wingardiumleviosa
+                  newPassword: alohomora
       responses:
         '200':
           description: 'Response contain password reset successfully message'
@@ -470,11 +470,15 @@ components:
           type: string
       example:
         msg: 'Email sent Successfully.'
+        userId: 636b51634a8da222675406ff
+        code: 2f5a5134ef32045dbd33731c831362b05fadeda5e056774a24ed3c1498fc14e2
     ForgotPassword400:
       type: object
       properties:
         msg:
           type: string
+          userId: string
+          code: string
       example:
         msg: 'Please provide your email address.'
     ForgotPassword401:

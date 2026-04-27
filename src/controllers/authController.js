@@ -200,7 +200,11 @@ const forgotPassword = async (req, res) => {
   user.isAccountVerified = ENV.NODE_ENV === 'development';
   await user.save();
 
-  res.status(StatusCodes.OK).json({ msg: 'Email sent Successfully.' });
+  res.status(StatusCodes.OK).json({
+    msg: 'Email sent Successfully.',
+    userId: user.id,
+    code: randomToken.toString()
+  });
 };
 
 const verifyPasswordResetLink = async (req, res) => {
