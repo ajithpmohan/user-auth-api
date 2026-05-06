@@ -1,0 +1,32 @@
+services:
+  auth-api:
+    image: auth-api:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    container_name: auth-api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    expose:
+      - "5000"
+    networks:
+      - auth-network
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - auth-api
+    networks:
+      - auth-network
+
+networks:
+  auth-network:
+    driver: bridge

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 SECRET_NAME="dev/auth-api/env"
-ENV_FILE="/home/ubuntu/api/.env"
+ENV_FILE="/home/ubuntu/auth-api/backend/.env"
 
 # Fetch secret JSON
 SECRET_JSON=$(aws secretsmanager get-secret-value \

@@ -58,10 +58,10 @@ chown ubuntu:ubuntu /home/ubuntu/.ssh/known_hosts
 ### -----------------------------------------------
 
 # Clone the private GitHub repo into /home/ubuntu/app
-sudo -u ubuntu git clone git@github.com:ajithpmohan/user-auth-api.git /home/ubuntu/api
+sudo -u ubuntu git clone git@github.com:ajithpmohan/user-auth-api.git /home/ubuntu/auth-api
 
 # Navigate into the application folder
-cd /home/ubuntu/api
+cd /home/ubuntu/auth-api/backend
 
 
 ### -----------------------------------------------
@@ -73,22 +73,10 @@ cd /home/ubuntu/api
 
 
 ### -----------------------------------------------
-### 6️⃣ Setup Node.js Environment
+### 6️⃣ Setup Docker Environment and Run Application
 ### -----------------------------------------------
 
 # Install Prerequisites (assumes script exists in repo)
 ./scripts/ec2-bootstrap.sh
-
-
-### -----------------------------------------------
-### 7️⃣ Configure System Services
-### -----------------------------------------------
-
-# Create systemd service file for auto start
-mkdir -p /home/ubuntu/logs
-./scripts/systemd-setup.sh
-
-# Configure and restart Nginx
-./scripts/nginx-setup.sh
 
 echo "✔ Setup completed successfully!"
